@@ -45,3 +45,28 @@ Modify `configs/training/hconfig.yaml` to match you configuration (dataset locat
 Same as in [Er0mangaSeg](https://github.com/Er0manga/Er0mangaSeg/).
 
 TODO: add dataset collection scripts
+
+
+
+---
+
+## WSL2 Setup (Python 3.12 / CUDA 12.8)
+
+Tested configuration:
+
+- Python 3.12.3
+- PyTorch 2.8.0+cu128
+- TorchVision 0.23.0+cu128
+- NumPy 1.26.4
+- Kornia 0.7.4
+- PyTorch Lightning 2.5.5
+
+Install the inpainting-specific dependencies from the workspace root:
+
+```bash
+python -m pip install --no-deps -r src/Er0mangaInpaint/requirements-wsl-cu128.txt
+```
+
+Install PyTorch and TorchVision separately using the CUDA 12.8 instructions in the main application repository.
+
+The original `conda_env.yml` describes the legacy Python 3.8 / CUDA 11.1 environment. Use `requirements-wsl-cu128.txt` for the tested WSL2 setup.

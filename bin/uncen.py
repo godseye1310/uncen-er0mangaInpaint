@@ -42,11 +42,29 @@ def init_inpaint_model(model_path):
     train_config.training_model.predict_only = True
     train_config.visualizer.kind = 'noop'
 
-    checkpoint_path = os.path.join(model_path, 
-                                   'models', 
-                                   'best.ckpt')
-    model = load_checkpoint(train_config, checkpoint_path, strict=False, map_location='cpu')
+    checkpoint_path = os.path.join(
+        model_path,
+        'models',
+        'best.ckpt'
+    )
+
+    # Load checkpoint safely into CPU memory.
+    model = load_checkpoint(
+        train_config,
+        checkpoint_path,
+        strict=False,
+        map_location='cpu'
+    )
+
     model.freeze()
+
+    # Move the initialized model to the GPU.
+    device = torch.device(
+        'cuda:0' if torch.cuda.is_available() else 'cpu'
+    )
+    model = model.to(device)
+
+    print(f"Inpainting model loaded on: {next(model.parameters()).device}")
 
     return model
 
